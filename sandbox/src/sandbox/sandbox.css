@@ -1,0 +1,679 @@
+/* Robosa 2D Arduino Sandbox — Dual Dark & Light Robosa Design System */
+
+.rb-sandbox-shell {
+  /* Default: Robosa Original Dark Theme (Obsidian + Volt-Lime + Mint) */
+  --rb-bg-void: #070a08;
+  --rb-bg-canvas: #090d0a;
+  --rb-bg-panel: #0d120e;
+  --rb-bg-card: #111812;
+  --rb-bg-card-hover: #162014;
+  --rb-bg-olive: #172110;
+  --rb-bg-serial: #060907;
+  --rb-bg-floating-chip: rgba(13, 18, 14, 0.94);
+
+  --rb-border: #1d291e;
+  --rb-border-strong: #2b3c2c;
+  --rb-border-olive: #3d5419;
+
+  --rb-volt: #beff0a;
+  --rb-volt-bright: #ccff33;
+  --rb-volt-ink: #beff0a;
+  --rb-volt-soft: rgba(190, 255, 10, 0.14);
+
+  --rb-mint: #1ad1a5;
+  --rb-mint-ink: #1ad1a5;
+  --rb-mint-soft: rgba(26, 209, 165, 0.14);
+
+  --rb-amber: #ffb020;
+  --rb-amber-ink: #ffd166;
+  --rb-amber-soft: rgba(255, 176, 32, 0.14);
+
+  --rb-coral: #ff5252;
+  --rb-coral-ink: #ff8a8a;
+  --rb-coral-soft: rgba(255, 82, 82, 0.14);
+  --rb-error-banner-bg: rgba(65, 14, 14, 0.58);
+
+  --rb-text-main: #f4f7f2;
+  --rb-text-secondary: #a3b3a6;
+  --rb-text-muted: #687a6b;
+  --rb-wordmark-robo: #f4f7f2;
+  --rb-wordmark-sa: #beff0a;
+
+  --rb-grid-line: rgba(190, 255, 10, 0.03);
+  --rb-grid-glow: rgba(190, 255, 10, 0.045);
+  --rb-shadow-elevated: 0 16px 38px rgba(0, 0, 0, 0.68);
+  --rb-slider-track: #1a241b;
+  --rb-wire-casing: rgba(5, 8, 6, 0.8);
+
+  /* Custom Robosa Cyber-Inventor SVG Cursors */
+  --rb-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3.2 2.4L21.4 11.2L13.1 13.7L9.8 21.8L3.2 2.4Z' fill='%23080C06' stroke='%23BEFF0A' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='7.5' cy='7.8' r='1.3' fill='%23BEFF0A'/%3E%3C/svg%3E") 3 2, default;
+
+  --rb-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3.2 2.4L21.8 11.1L13.4 13.8L10.1 22.1L3.2 2.4Z' fill='%23BEFF0A' stroke='%23070A08' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M16.5 16.5L21.5 21.5' stroke='%23BEFF0A' stroke-width='2.1' stroke-linecap='round'/%3E%3C/svg%3E") 3 2, pointer;
+
+  --rb-cursor-grab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Crect x='5' y='6' width='16' height='14' rx='4' fill='%23080C06' stroke='%23BEFF0A' stroke-width='1.8'/%3E%3Cline x1='9.5' y1='10' x2='9.5' y2='16' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='13' y1='9.5' x2='13' y2='16.5' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='16.5' y1='10' x2='16.5' y2='16' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, grab;
+
+  --rb-cursor-wire: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='6.5' fill='rgba(190,255,10,0.18)' stroke='%23BEFF0A' stroke-width='1.8'/%3E%3Ccircle cx='13' cy='13' r='2.1' fill='%23BEFF0A'/%3E%3Cline x1='13' y1='2' x2='13' y2='5' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='13' y1='21' x2='13' y2='24' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='2' y1='13' x2='5' y2='13' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='21' y1='13' x2='24' y2='13' stroke='%23BEFF0A' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 13 13, crosshair;
+
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--rb-bg-void);
+  color: var(--rb-text-main);
+  font-family: var(--font-sans);
+  user-select: none;
+  cursor: var(--rb-cursor-default);
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+/* ─── Robosa Daylight / Light Theme Mode ──────────────────────────────────── */
+
+.rb-sandbox-shell[data-theme="light"] {
+  --rb-bg-void: #eef3ec;
+  --rb-bg-canvas: #f7faf5;
+  --rb-bg-panel: #ffffff;
+  --rb-bg-card: #f2f6f0;
+  --rb-bg-card-hover: #e8f1e4;
+  --rb-bg-olive: #eaf7ce;
+  --rb-bg-serial: #f3f7f1;
+  --rb-bg-floating-chip: rgba(255, 255, 255, 0.95);
+
+  --rb-border: #d5e0d3;
+  --rb-border-strong: #b9cab6;
+  --rb-border-olive: #7ca814;
+
+  --rb-volt: #a9eb00;
+  --rb-volt-bright: #b8f514;
+  --rb-volt-ink: #366e00;
+  --rb-volt-soft: rgba(124, 184, 0, 0.14);
+
+  --rb-mint: #12b88e;
+  --rb-mint-ink: #0a7b5e;
+  --rb-mint-soft: rgba(18, 184, 142, 0.13);
+
+  --rb-amber: #d97706;
+  --rb-amber-ink: #b45309;
+  --rb-amber-soft: rgba(245, 158, 11, 0.14);
+
+  --rb-coral: #ef4444;
+  --rb-coral-ink: #c81e1e;
+  --rb-coral-soft: rgba(239, 68, 68, 0.11);
+  --rb-error-banner-bg: #fef2f2;
+
+  --rb-text-main: #101c12;
+  --rb-text-secondary: #435746;
+  --rb-text-muted: #708473;
+  --rb-wordmark-robo: #101c12;
+  --rb-wordmark-sa: #4d8f00;
+
+  --rb-grid-line: rgba(46, 92, 52, 0.075);
+  --rb-grid-glow: rgba(169, 235, 0, 0.11);
+  --rb-shadow-elevated: 0 14px 34px rgba(16, 28, 18, 0.14);
+  --rb-slider-track: #dce6da;
+  --rb-wire-casing: rgba(16, 28, 18, 0.25);
+
+  --rb-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3.2 2.4L21.4 11.2L13.1 13.7L9.8 21.8L3.2 2.4Z' fill='%23101C12' stroke='%2388C800' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='7.5' cy='7.8' r='1.3' fill='%23BEFF0A'/%3E%3C/svg%3E") 3 2, default;
+}
+
+wokwi-potentiometer {
+  display: block !important;
+  user-select: none;
+}
+
+.rb-sandbox-shell button:not(:disabled),
+.rb-sandbox-shell [role="button"]:not([aria-disabled="true"]),
+.rb-sandbox-shell select:not(:disabled) {
+  cursor: var(--rb-cursor-pointer);
+}
+
+.rb-sandbox-shell button:disabled,
+.rb-sandbox-shell input:disabled,
+.rb-sandbox-shell select:disabled {
+  cursor: not-allowed;
+}
+
+.rb-sandbox-shell input[type="text"]:not(:disabled),
+.rb-sandbox-shell textarea:not([readonly]) {
+  cursor: text;
+}
+
+/* ─── Top Toolbar Buttons ─────────────────────────────────────────────────── */
+
+.rb-toolbar-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--rb-border-strong);
+  background-color: var(--rb-bg-card);
+  color: var(--rb-text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-toolbar-btn:hover:not(:disabled) {
+  background-color: var(--rb-bg-card-hover);
+  border-color: var(--rb-border-olive);
+  transform: translateY(-1px);
+}
+
+.rb-toolbar-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.rb-toolbar-btn:disabled {
+  opacity: 0.42;
+}
+
+.rb-toolbar-btn--active {
+  background-color: var(--rb-bg-olive);
+  border-color: var(--rb-border-olive);
+  color: var(--rb-volt-ink);
+}
+
+.rb-icon-square-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid var(--rb-border-strong);
+  background-color: var(--rb-bg-card);
+  color: var(--rb-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.12s ease;
+}
+
+.rb-icon-square-btn:hover:not(:disabled) {
+  background-color: var(--rb-bg-card-hover);
+  border-color: var(--rb-border-olive);
+  color: var(--rb-volt-ink);
+  transform: translateY(-1px);
+}
+
+.rb-icon-square-btn:disabled {
+  opacity: 0.38;
+}
+
+.rb-cta-run {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--rb-border-olive);
+  background-color: var(--rb-volt);
+  color: #080c06;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(169, 235, 0, 0.24);
+  transition:
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-cta-run:hover {
+  background-color: var(--rb-volt-bright);
+  box-shadow: 0 6px 22px rgba(169, 235, 0, 0.38);
+  transform: translateY(-1px);
+}
+
+.rb-cta-stop {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--rb-coral);
+  background-color: var(--rb-coral);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.28);
+  transition:
+    filter 0.15s ease,
+    transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-cta-stop:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* ─── Robosa Architectural Circuit Mat Canvas ─────────────────────────────── */
+
+.rb-canvas-viewport {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  background-color: var(--rb-bg-canvas);
+  background-image:
+    radial-gradient(circle at 340px 300px, var(--rb-grid-glow), transparent 420px),
+    linear-gradient(to right, var(--rb-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rb-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  transition: background-color 0.22s ease;
+}
+
+.rb-canvas-stage {
+  position: relative;
+  min-width: 1120px;
+  min-height: 720px;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Placed Component & Moveable Arduino Uno Nodes ───────────────────────── */
+
+.rb-part-node,
+.rb-uno-node {
+  position: absolute;
+  border-radius: 7px;
+  padding: 0;
+  transition: box-shadow 0.14s ease, outline-color 0.14s ease;
+  outline: 1.5px solid transparent;
+  outline-offset: 4px;
+}
+
+.rb-part-node--editable,
+.rb-uno-node--editable {
+  cursor: var(--rb-cursor-grab);
+}
+
+.rb-part-node--editable:hover,
+.rb-uno-node--editable:hover {
+  outline-color: var(--rb-border-olive);
+  background-color: var(--rb-volt-soft);
+}
+
+.rb-part-node--dragging,
+.rb-uno-node--dragging {
+  outline-color: var(--rb-volt) !important;
+  box-shadow: var(--rb-shadow-elevated), 0 0 0 2px var(--rb-volt-soft);
+  z-index: 30;
+}
+
+.rb-part-node--selected {
+  outline: 2px solid var(--rb-border-olive) !important;
+  background-color: var(--rb-volt-soft);
+  box-shadow: 0 0 0 3px var(--rb-volt-soft);
+  z-index: 25;
+}
+
+.rb-part-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -21px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--rb-text-secondary);
+  background-color: var(--rb-bg-floating-chip);
+  border: 1px solid var(--rb-border-strong);
+  border-radius: 5px;
+  padding: 2px 7px;
+  pointer-events: none;
+}
+
+/* ─── Popover & Slide Animations ──────────────────────────────────────────── */
+
+@keyframes rb-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rb-popover-panel {
+  animation: rb-popover-enter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── Collapsible Right Dock & Protruding Part Cards ──────────────────────── */
+
+.rb-right-dock-shell {
+  position: relative;
+  height: 100%;
+  flex-shrink: 0;
+  z-index: 40;
+  display: flex;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-right-dock-panel {
+  width: 320px;
+  height: 100%;
+  background-color: var(--rb-bg-panel);
+  border-left: 1px solid var(--rb-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease,
+    background-color 0.22s ease;
+}
+
+.rb-right-dock-shell--closed .rb-right-dock-panel {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rb-dock-edge-handle {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 84px;
+  padding: 0;
+  border-radius: 8px 0 0 8px;
+  background-color: var(--rb-bg-panel);
+  border: 1px solid var(--rb-border-strong);
+  border-right: none;
+  color: var(--rb-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: -6px 0 18px rgba(0, 0, 0, 0.18);
+  z-index: 45;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    width 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-dock-edge-handle:hover {
+  width: 34px;
+  left: -34px;
+  background-color: var(--rb-bg-olive);
+  border-color: var(--rb-border-olive);
+  color: var(--rb-volt-ink);
+}
+
+.rb-dock-scroll-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px 14px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rb-part-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--rb-border);
+  background-color: var(--rb-bg-card);
+  overflow: hidden;
+  transform: translateX(0) scale(1);
+  transform-origin: right center;
+  z-index: 1;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-part-item:hover,
+.rb-part-item:focus-within {
+  transform: translateX(-10px) scale(1.03);
+  border-color: var(--rb-border-olive);
+  background-color: var(--rb-bg-olive);
+  box-shadow: var(--rb-shadow-elevated);
+  z-index: 8;
+}
+
+.rb-part-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  background: transparent;
+  border: none;
+  color: var(--rb-text-main);
+  text-align: left;
+}
+
+.rb-part-card:disabled {
+  opacity: 0.45;
+}
+
+.rb-part-observe-tray {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.rb-part-item:hover .rb-part-observe-tray,
+.rb-part-item:focus-within .rb-part-observe-tray {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.rb-part-observe-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.rb-part-observe-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 30px;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: #16A34A;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transform: translateY(100%);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.16s ease;
+}
+
+.rb-part-item:hover .rb-part-observe-btn,
+.rb-part-item:focus-within .rb-part-observe-btn {
+  transform: translateY(0);
+}
+
+.rb-part-observe-btn:hover {
+  background-color: #15803D;
+}
+
+.rb-part-card-thumb {
+  width: 68px;
+  height: 58px;
+  border-radius: 7px;
+  background-color: var(--rb-bg-void);
+  border: 1px solid var(--rb-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition:
+    border-color 0.2s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-part-item:hover .rb-part-card-thumb,
+.rb-part-item:focus-within .rb-part-card-thumb {
+  border-color: var(--rb-border-olive);
+  transform: scale(1.06);
+}
+
+/* ─── Starter Circuit Cards Inside Dock ───────────────────────────────────── */
+
+.rb-preset-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 14px;
+  background-color: var(--rb-bg-card);
+  border: 1px solid var(--rb-border);
+  border-radius: 9px;
+  color: var(--rb-text-main);
+  text-align: left;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    box-shadow 0.22s ease;
+}
+
+.rb-preset-card:hover {
+  border-color: var(--rb-border-olive);
+  background-color: var(--rb-bg-card-hover);
+  transform: translateX(-6px);
+  box-shadow: var(--rb-shadow-elevated);
+}
+
+.rb-preset-card--active {
+  background-color: var(--rb-bg-olive);
+  border-color: var(--rb-border-olive);
+}
+
+/* ─── Robosa Volt & Mint Range Sliders ────────────────────────────────────── */
+
+.rb-volt-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 4px;
+  background: var(--rb-slider-track);
+  border: 1px solid var(--rb-border-strong);
+  outline: none;
+}
+
+.rb-volt-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: var(--rb-volt);
+  border: 1.5px solid #070a08;
+  box-shadow: 0 0 8px rgba(169, 235, 0, 0.45);
+  cursor: var(--rb-cursor-pointer);
+}
+
+/* ─── Animated Electricity Flow Along Active Wires ───────────────────────── */
+
+@keyframes rb-wire-current-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.rb-wire-current-stream {
+  animation: rb-wire-current-flow 0.65s linear infinite;
+}
+
+/* ─── Fluid First-Visit Spotlight Tour ────────────────────────────────────── */
+
+@keyframes rb-tour-arrow-glide {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.rb-tour-spotlight-ring {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 10px;
+  border: 2px solid var(--rb-volt);
+  box-shadow:
+    0 0 0 9999px rgba(4, 7, 5, 0.72),
+    0 0 26px rgba(190, 255, 10, 0.42);
+  z-index: 210;
+  transition:
+    left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-tour-card {
+  position: fixed;
+  width: 356px;
+  max-width: calc(100vw - 28px);
+  background-color: var(--rb-bg-panel);
+  border: 1px solid var(--rb-border-olive);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--rb-shadow-elevated);
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.rb-tour-arrow-bob {
+  animation: rb-tour-arrow-glide 1.5s ease-in-out infinite;
+}

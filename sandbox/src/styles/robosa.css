@@ -1,0 +1,174 @@
+:root {
+  /* Robosa.io Robotics Lab Dark-Mode Palette */
+  --bg-canvas: #0b0f17;
+  --bg-panel: #111827;
+  --bg-panel-elevated: #0e1420;
+  --border-subtle: #1f2937;
+  --border-active: #334155;
+
+  /* Brand Accents */
+  --robosa-cyan: #06b6d4;
+  --robosa-emerald: #10b981;
+  --volt-lime: #c6ff00;
+  --volt-lime-glow: rgba(198, 255, 0, 0.25);
+  --cyan-telemetry: #06b6d4;
+  --amber-xp: #f59e0b;
+  --purple-schematic: #a855f7;
+  --crimson-fault: #ef4444;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Editor & Component Colors (compatible with legacy components) */
+  --editor-bg: #0b0f17;
+  --gutter-bg: #0e1420;
+  --serial-bg: #080c12;
+  --line: #1f2937;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #06b6d4;
+  --err: #ef4444;
+  --warn: #f59e0b;
+  --success: #10b981;
+}
+
+/* Wokwi Custom Elements defaults */
+wokwi-arduino-uno,
+wokwi-led,
+wokwi-pushbutton,
+wokwi-resistor,
+wokwi-photoresistor-sensor,
+wokwi-ntc-temperature-sensor,
+wokwi-hc-sr04,
+wokwi-buzzer {
+  display: block !important;
+  user-select: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Cooling Fan Rotor Spin */
+@keyframes robosa-fan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.robosa-fan-blades-active {
+  animation: robosa-fan-spin 0.42s linear infinite;
+  transform-origin: center;
+}
+
+/* Ultrasonic Sonar Pulse Wave Animation */
+@keyframes robosa-sonar-travel {
+  0% {
+    left: 0%;
+    opacity: 0.85;
+    transform: translateY(-50%) scaleY(0.5);
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+    transform: translateY(-50%) scaleY(1.25);
+  }
+}
+
+.robosa-sonar-wave {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 36px;
+  border-right: 2.5px solid #06b6d4;
+  border-radius: 50%;
+  animation: robosa-sonar-travel 1.35s ease-out infinite;
+}
+
+/* Loading Spinner */
+@keyframes robosa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.robosa-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(4, 19, 28, 0.25);
+  border-top-color: #04131c;
+  border-radius: 50%;
+  animation: robosa-spin 0.7s linear infinite;
+  display: inline-block;
+}
+
+/* Robosa Robotics Lab Range Sliders */
+.robosa-lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  outline: none;
+  cursor: pointer;
+}
+
+.robosa-lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: #10b981;
+  border: 1.5px solid #0b0f17;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
+  cursor: pointer;
+}
+
+.robosa-lab-slider-cyan::-webkit-slider-thumb {
+  background: #06b6d4;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.55);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
